@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-accent-warm: #ff9d5c;
+  --color-accent-cool: #3b82f6;
+  --color-accent-golden: #f59e0b;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+    color-scheme: dark;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #050505;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    cursor: none;
+}
+
+/* Force hide cursor on absolutely everything, including buttons */
+* {
+  cursor: none !important;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    outline: none;
+    z-index: 0;
+}
