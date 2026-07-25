@@ -29,6 +29,27 @@ A serene, infinite ocean surface reflecting a gentle moon.
 - **State Management:** [Zustand](https://github.com/pmndrs/zustand)
 - **Styling:** CSS / TailwindCSS
 
+## 🎨 Advanced WebGL Shaders
+
+This project relies heavily on custom GLSL shaders to break free from standard Three.js materials and achieve a highly bespoke aesthetic. Here is a breakdown of the custom shaders implemented:
+
+### 1. The Magnetic Particle System (\`AmbientParticles.tsx\`)
+A dual-space shader that handles both physical displacement and visual glowing:
+- **Vertex Shader:** Unprojects the user's 2D screen cursor into a 3D world-space coordinate to calculate a tight \`smoothstep\` magnetic radius. It physically displaces the vertices towards the cursor in 3D space, while simultaneously calculating a Normalized Device Coordinate (NDC) distance to scale up \`gl_PointSize\` for a glowing hover effect.
+- **Fragment Shader:** Renders soft, circular alpha gradients that discard hard edges to create organic, glowing orbs.
+
+### 2. The Singularity Accretion Disk (\`BlackHole.tsx\`)
+A procedural shader simulating an event horizon.
+- **Fragment Shader:** Uses layered sine waves, pseudo-random hashing, and a rotated coordinate system to generate swirling, chaotic bands of amber/orange energy. It incorporates the user's cursor position (\`uMouse\`) to dynamically warp and accelerate the accretion disk's rotation and brightness.
+
+### 3. Dynamic Starfield & Meteor Physics (\`StarField.tsx\` & \`MeteorField.tsx\`)
+- **Star Twinkle:** A time-based ambient sine wave offset by a randomized \`vSeed\` per vertex. As the user progresses through Act 2, the \`uProgress\` uniform exponentially scales the speed and introduces a jagged, chaotic hash function to simulate a fraying, unstable sky.
+- **Meteor Trails:** Utilizes \`AdditiveBlending\` with a fragment shader that maps a gradient from the head color to the tail color based on \`uv.x\`, alongside a parabolic fade for the edges. 
+
+### 4. Majestic Ocean Swells (\`AcceptanceScene.tsx\`)
+- **Vertex Shader:** Layers multiple low-frequency and high-frequency Gerstner wave functions to create a physically plausible, rolling ocean surface.
+- **Fragment Shader:** Evaluates steepness and normals to generate subsurface scattering at the peaks and deep, light-absorbing shadows in the troughs, accented by localized magnetic cursor ripples.
+
 ## 🚀 Quick Start
 
 Ensure you have [Node.js](https://nodejs.org/) installed. *(Note: This project uses `package.json` for dependency management instead of a Python-style `requirements.txt`.)*
